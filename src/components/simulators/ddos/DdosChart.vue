@@ -65,7 +65,8 @@ onMounted(() => {
 
 function pushLoadPoint(value: number) {
   if (labels.length > 20) { labels.shift(); dataPoints.shift() }
-  const nextLabel = `${labels.length > 0 ? (parseInt(labels[labels.length - 1]) + 1) : 0}s`
+  const prev = labels[labels.length - 1] ?? '0s'          // garante string
+  const nextLabel = `${parseInt(prev) + 1}s`
   labels.push(nextLabel)
   dataPoints.push(value)
   chart?.update()
